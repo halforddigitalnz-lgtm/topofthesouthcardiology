@@ -56,7 +56,22 @@ createServer(async (req, res) => {
       return;
     }
 
-    if (path === '/') path = '/index.html';
+    // Mirror Vercel's cleanUrls so local matches production: serve /contact from
+    // contact.html, and 308 /contact.html back to /contact so stale links show up here.
+    if (path === '/') {
+      path = '/index.html';
+    } else if (path === '/index.html') {
+      res.writeHead(308, { Location: '/' });
+      res.end();
+      return;
+    } else if (path.endsWith('.html')) {
+      res.writeHead(308, { Location: path.slice(0, -5) });
+      res.end();
+      return;
+    } else if (!extname(path)) {
+      path += '.html';
+    }
+
     const filePath = join(__dirname, path);
     const ext = extname(filePath).toLowerCase();
     const data = await readFile(filePath);
