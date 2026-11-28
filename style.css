@@ -218,7 +218,7 @@ h1, h2, h3, h4 {
   gap: 72px;
   align-items: center;
 }
-/* Card ratio tracks the team photo's own 1424x747 (1.906) so nobody is cropped off
+/* Card ratio tracks the team photo's own 1600x840 (1.905) so nobody is cropped off
    the sides. The slight extra width leaves ~1.9% of vertical slack top and bottom —
    just enough for the parallax to travel without exposing a gap or clipping heads. */
 .hero-card {
