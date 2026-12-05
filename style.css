@@ -990,7 +990,7 @@ a.service-row:hover { box-shadow: var(--shadow-lg); border-color: rgba(139,26,46
   .nav-hamburger { display: flex; }
   .nav-inner { padding: 0 24px; }
   .hero-inner { grid-template-columns: 1fr; gap: 44px; padding: 88px 24px 64px; }
-  .hero-content h1 { font-size: clamp(2.7rem, 10vw, 4.2rem); }
+  .hero-content h1 { font-size: clamp(2rem, 10vw, 4.2rem); }
   .hero-motif { left: auto; right: -220px; top: -240px; bottom: auto; width: 500px; height: 500px; }
   .three-doors { padding: 56px 24px; }
   .doors-grid { grid-template-columns: 1fr; gap: 16px; }
